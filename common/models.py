@@ -2,7 +2,7 @@ import datetime
 from typing import List, Optional
 from datetime import datetime
 from sqlalchemy import ForeignKey, String, JSON, DateTime
-from sqlalchemy.dialects.postrgresql import JSONB
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -34,5 +34,5 @@ class ProcessedJobs(Base):
     external_id: Mapped[str] = mapped_column(String(100), unique=True, index=True)
     title: Mapped[str] = mapped_column(String(150))
     location: Mapped[Optional[str]] = mapped_column(String(100))
-    found_at = Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    found_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     company: Mapped["Company"] = relationship()
